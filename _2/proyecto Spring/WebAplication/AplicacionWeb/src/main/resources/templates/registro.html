@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registro - Hotel</title>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: url('https://p4.wallpaperbetter.com/wallpaper/533/352/56/5bd362c75cae7-wallpaper-preview.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            color: #fff;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 0;
+        }
+        
+        .registro-container {
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .tagline {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            font-style: italic;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .row > div {
+            flex: 1;
+        }
+        
+        input {
+            padding: 12px 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            width: 100%;
+        }
+        
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #fff;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            color: #fff;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        button {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        button:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .error-message {
+            color: #ff6b6b;
+            margin-top: 15px;
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .success-message {
+            color: #51cf66;
+            margin-top: 15px;
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #51cf66;
+        }
+        
+        .login-link {
+            display: block;
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .login-link:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="registro-container">
+        <div class="logo">HOTEL LUXURY</div>
+        <div class="tagline">Tu experiencia comienza aquí</div>
+     
+        <h2>Crear Cuenta</h2>
+        <br/>
+        <form th:action="@{/registro}" method="post">
+            <div class="row">
+                <div>
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" name="nombre" id="nombre" required placeholder="Nombre"/>
+                </div>
+                <div>
+                    <label for="apellidos">Apellidos:</label>
+                    <input type="text" name="apellidos" id="apellidos" required placeholder="Apellidos"/>
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label for="dni">DNI:</label>
+                    <input type="text" name="dni" id="dni" required placeholder="DNI"/>
+                </div>
+				<div>
+					<label for="telefono">Teléfono:</label>
+					<input type="tel" name="telefono" id="telefono" required placeholder="Número de teléfono" />
+				</div>
+            </div>
+
+            <div>
+                <label for="correo">Correo:</label>
+                <input type="email" name="correo" id="correo" required placeholder="correo@ejemplo.com"/>
+            </div>
+
+			<div class="row">
+				<div>
+					<label for="username">Usuario:</label>
+					<input type="text" name="username" id="username" required placeholder="Nombre de usuario" />
+				</div>
+			
+				<div>
+					<label for="password">Contraseña:</label>
+					<input type="password" name="password" id="password" required placeholder="Crea tu contraseña" />
+				</div>
+			</div>
+			
+            <button type="submit">Registrarse</button>
+            
+            <div th:if="${error}" class="error-message">
+                <p th:text="${error}"></p>
+            </div>
+            
+            <div th:if="${registroExitoso}" class="success-message">
+                <p>Registro exitoso. Ya puedes iniciar sesión.</p>
+            </div>
+            
+            <a th:href="@{/login}" class="login-link">¿Ya tienes cuenta? Inicia sesión</a>
+        </form>
+    </div>
+</body>
+</html>

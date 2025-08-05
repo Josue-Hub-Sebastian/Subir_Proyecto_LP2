@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Perfil de Usuario</title>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: url('https://c4.wallpaperflare.com/wallpaper/350/994/525/hotel-galaxy-macau-hong-kong-china-desktop-hd-wallpaper-2560%C3%971600-wallpaper-thumb.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 0;
+        }
+        
+        .profile-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+        
+        .profile-card {
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 15px;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .profile-title {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .profile-subtitle {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 5px;
+        }
+        
+        .profile-info {
+            margin-bottom: 25px;
+        }
+        
+        .info-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .info-label {
+            width: 120px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .info-value {
+            flex: 1;
+            color: #fff;
+            font-weight: 400;
+        }
+        
+        .btn-volver {
+            display: inline-block;
+            background-color: rgba(52, 152, 219, 0.8);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin-top: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            width: 100%;
+        }
+        
+        .btn-volver:hover {
+            background-color: rgba(41, 128, 185, 0.9);
+            transform: translateY(-2px);
+        }
+        
+        .profile-actions {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .role-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <span th:text="${usuario.nombre.substring(0,1) + usuario.apellidos.substring(0,1)}"></span>
+                </div>
+                <h1 class="profile-title" th:text="${usuario.nombre + ' ' + usuario.apellidos}">Nombre Apellido</h1>
+                <div class="role-badge" th:text="${rol}">ROL</div>
+            </div>
+            
+            <div class="profile-info">
+                <div class="info-item">
+                    <span class="info-label">Usuario:</span>
+                    <span class="info-value" th:text="${usuario.username}">username</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Nombre:</span>
+                    <span class="info-value" th:text="${usuario.nombre}">Nombre</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Apellidos:</span>
+                    <span class="info-value" th:text="${usuario.apellidos}">Apellidos</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">DNI:</span>
+                    <span class="info-value" th:text="${usuario.dni}">DNI</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Correo:</span>
+                    <span class="info-value" th:text="${usuario.correo}">correo@ejemplo.com</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Teléfono:</span>
+                    <span class="info-value" th:text="${usuario.telefono}">Teléfono</span>
+                </div>
+            </div>
+            
+            <div class="profile-actions">
+                <a th:href="@{/menu}" class="btn-volver">Volver al Menú</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

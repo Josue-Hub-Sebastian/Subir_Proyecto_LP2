@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Catálogo de Tipos de Servicio</title>
+    <style>
+        :root {
+            --color-primario: #5d4037;
+            --color-secundario: #8b5a2b;
+            --color-terciario: #d4a373;
+            --color-fondo: #fff8f3;
+            --color-texto: #333;
+            --color-texto-claro: #666;
+            --sombra: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        body {
+            font-family: 'Montserrat', 'Arial', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h2 {
+            text-align: center;
+            color: var(--color-primario);
+            margin: 40px 0 30px;
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .catalogo {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .tipo-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--sombra);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            min-height: 240px;
+        }
+        
+        .tipo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .tipo-imagen {
+            flex: 0 0 40%;
+            height: 240px;
+            overflow: hidden;
+        }
+        
+        .tipo-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .tipo-card:hover .tipo-imagen img {
+            transform: scale(1.05);
+        }
+        
+        .tipo-contenido {
+            flex: 1;
+            padding: 30px;
+            text-align: left;
+        }
+        
+        .tipo-titulo {
+            font-size: 1.8rem;
+            margin: 0 0 15px 0;
+            color: var(--color-primario);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        .tipo-descripcion {
+            color: var(--color-texto-claro);
+            margin-bottom: 25px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .tipo-enlace {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: var(--color-primario);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid var(--color-primario);
+        }
+        
+        .tipo-enlace:hover {
+            background-color: transparent;
+            color: var(--color-primario);
+        }
+        
+        /* Estilos para alternar la posición de la imagen */
+        .tipo-card:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        /* Botón Volver al Menú */
+        .boton-menu {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--color-secundario);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            border: 2px solid var(--color-secundario);
+        }
+        
+        .boton-menu:hover {
+            background-color: transparent;
+            color: var(--color-secundario);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .tipo-card {
+                flex-direction: column;
+                min-height: auto;
+            }
+            
+            .tipo-card:nth-child(even) {
+                flex-direction: column;
+            }
+            
+            .tipo-imagen {
+                flex: 0 0 auto;
+                width: 100%;
+                height: 200px;
+            }
+            
+            .tipo-contenido {
+                padding: 20px;
+            }
+            
+            .tipo-titulo {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <h2>Catálogo de Tipos de Servicio</h2>
+
+        <div class="catalogo">
+            <div class="tipo-card" th:each="tipo : ${tipos}">
+                <div class="tipo-imagen">
+                    <img th:src="${tipo.imagenUrl}" alt="[[${tipo.nombre}]]" 
+                         onerror="this.src='https://images.unsplash.com/photo-1514933651103-005eec06c04b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'">
+                </div>
+                <div class="tipo-contenido">
+                    <h3 class="tipo-titulo" th:text="${tipo.nombre}">Nombre del Tipo</h3>
+                    <p class="tipo-descripcion" th:text="${tipo.descripcion}">Descripción del tipo de servicio que se ofrece con detalles interesantes para el cliente.</p>
+                    <a class="tipo-enlace" th:href="@{'/servicios/tipo/' + ${tipo.id}}">Ver servicios</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a class="boton-menu" href="/menu">Volver al menú</a>
+        </div>
+    </div>
+</body>
+</html>

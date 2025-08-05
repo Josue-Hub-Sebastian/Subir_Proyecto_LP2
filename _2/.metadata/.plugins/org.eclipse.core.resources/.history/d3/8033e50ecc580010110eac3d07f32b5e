@@ -1,0 +1,5 @@
+package com.cibertec.app.serviceImpl;
+
+public class ReporteServiceImpl {
+
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulario Reserva Servicio</title>
+	<style>
+		body {
+		    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		    background-image: url('/imagenes/fondoRep.jpg');
+		    background-size: cover;
+		    background-position: center;
+		    background-repeat: no-repeat;
+		    background-attachment: fixed;
+		    padding: 40px 20px;
+		}
+
+		.container {
+		    max-width: 700px;
+		    background: rgba(255, 255, 255, 0.95);
+		    margin: auto;
+		    padding: 30px 40px;
+		    border-radius: 12px;
+		    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+		}
+
+		h1 {
+		    text-align: center;
+		    color: #2f2f2f;
+		    margin-bottom: 30px;
+		}
+
+		.form-group {
+		    margin-bottom: 20px;
+		}
+
+		.row {
+		    display: flex;
+		    gap: 20px;
+		    flex-wrap: wrap;
+		}
+
+		.row .col {
+		    flex: 1;
+		    min-width: 200px;
+		}
+
+		label {
+		    font-weight: 600;
+		    color: #444;
+		    display: block;
+		    margin-bottom: 5px;
+		}
+
+		select,
+		input[type="number"],
+		input[type="text"],
+		input[type="date"] {
+		    width: 100%;
+		    padding: 10px;
+		    border: 1px solid #bbb;
+		    border-radius: 6px;
+		    font-size: 14px;
+		    box-sizing: border-box;
+		    background-color: #fff;
+		    color: #333;
+		}
+
+		input[readonly] {
+		    background-color: #f0f0f0;
+		}
+
+		button {
+		    display: block;
+		    width: 100%;
+		    margin-top: 30px;
+		    padding: 12px;
+		    background-color: #555;
+		    color: white;
+		    border: none;
+		    border-radius: 6px;
+		    font-size: 16px;
+		    font-weight: bold;
+		    cursor: pointer;
+		    transition: background-color 0.3s ease;
+		}
+
+		button:hover {
+		    background-color: #333;
+		}
+
+		a {
+		    display: block;
+		    text-align: center;
+		    margin-top: 20px;
+		    color: #444;
+		    font-weight: 500;
+		    text-decoration: none;
+		}
+
+		a:hover {
+		    text-decoration: underline;
+		    color: #222;
+		}
+	</style>
+
+
+	<script>
+	    function actualizarPrecio() {
+	        const cantidad = parseInt(document.getElementById("cantidad").value) || 0;
+	        const select = document.getElementById("horario");
+	        const selectedOption = select.options[select.selectedIndex];
+	        const precio = parseFloat(selectedOption.dataset.precio || 0);
+	        const fecha = selectedOption.dataset.fecha || '';
+
+	        document.getElementById("precioTotal").value = (cantidad * precio).toFixed(2);
+	        document.getElementById("fechaServicio").value = fecha;
+	    }
+	</script>
+</head>
+<body>
+
+<div class="container">
+    <h1 th:text="${reservaServicio.id == null ? 'Nueva Reserva de Servicio' : 'Editar Reserva de Servicio'}"></h1>
+
+    <form th:action="@{/admin/reservas-servicios/guardar}" th:object="${reservaServicio}" method="post">
+        <input type="hidden" th:field="*{id}" />
+
+        <!-- Cliente (no modificable) -->
+		<!-- Cliente (no modificable) -->
+		<div class="form-group">
+		    <label>Cliente:</label>
+		    <input type="text" th:value="${reservaServicio.reserva.usuario.nombre}" readonly />
+		    <input type="hidden" th:field="*{reserva.id}" />
+		</div>
+
+        <!-- Fecha Entrada, Salida, Hora -->
+        <div class="form-group row">
+            <div class="col">
+                <label for="fechaEntrada">Fecha Entrada:</label>
+                <input type="date" id="fechaEntrada" th:field="*{reserva.fechaEntrada}" />
+            </div>
+            <div class="col">
+                <label for="fechaSalida">Fecha Salida:</label>
+                <input type="date" id="fechaSalida" th:field="*{reserva.fechaSalida}" />
+            </div>
+            <div class="col">
+                <label>Hora:</label>
+                <input type="text" th:value="${reservaServicio.horario.horaInicio}" readonly />
+            </div>
+        </div>
+
+        <!-- Tipo de servicio y fecha -->
+        <div class="form-group row">
+            <div class="col">
+                <label for="horario">Tipo de Servicio:</label>
+				<select id="horario" th:field="*{horario.id}" onchange="actualizarPrecio()">
+				    <option th:each="h : ${horarios}"
+				            th:if="${h.estado == 'DISPONIBLE'}"
+				            th:value="${h.id}"
+				            th:text="${h.servicio.nombre + ' - ' + h.horaInicio}"
+				            th:data-precio="${h.servicio.precio}"
+				            th:data-fecha="${h.fecha}">
+				    </option>
+				</select>
+            </div>
+            <div class="col">
+                <label>Fecha de Servicio:</label>
+				<input type="text" id="fechaServicio" th:value="${reservaServicio.horario.fecha}" readonly />
+            </div>
+        </div>
+
+        <!-- Cantidad y precio -->
+        <div class="form-group row">
+            <div class="col">
+                <label for="cantidad">Cantidad:</label>
+                <input type="number" id="cantidad" th:field="*{cantidad}" min="1" onchange="actualizarPrecio()" />
+            </div>
+            <div class="col">
+                <label for="precioTotal">Precio Total (S/):</label>
+                <input type="text" id="precioTotal" th:field="*{precioTotal}" readonly />
+            </div>  
+        </div>
+
+        <button type="submit">Guardar</button>
+    </form>
+
+    <a th:href="@{/admin/reservas-servicios}">← Volver al listado</a>
+</div>
+
+<script> window.onload = actualizarPrecio; </script>
+</body>
+</html>

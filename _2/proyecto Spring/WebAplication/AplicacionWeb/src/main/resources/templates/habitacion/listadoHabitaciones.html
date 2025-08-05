@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Lista de Habitaciones</title>
+<meta charset="UTF-8">
+<style>
+body {
+background-color: #fffaf6;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+padding: 30px;
+color: #4e342e;
+}
+.container {
+max-width: 1000px;
+margin: auto;
+}
+h2 {
+color: #4e342e;
+font-size: 1.8rem;
+margin-top: 40px;
+border-bottom: 2px solid #d7ccc8;
+padding-bottom: 10px;
+}
+.card {
+background: #ffffff;
+border-radius: 12px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+margin-top: 25px;
+padding: 25px;
+transition: transform 0.2s ease;
+}
+.card:hover {
+transform: translateY(-4px);
+}
+table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 10px;
+}
+th, td {
+padding: 14px 16px;
+text-align: left;
+}
+th {
+background-color: #5d4037;
+color: white;
+font-weight: 600;
+}
+tr:nth-child(even) {
+background-color: #f3e5f5;
+}
+tr:hover {
+background-color: #fbe9e7;
+}
+.cliente {
+font-weight: bold;
+color: #6d4c41;
+}
+.no-cliente {
+color: #a1887f;
+font-style: italic;
+}
+.titulo {
+text-align: center;
+font-size: 2.2rem;
+color: #3e2723;
+margin-bottom: 10px;
+}
+.descripcion {
+text-align: center;
+font-size: 1rem;
+color: #8d6e63;
+margin-bottom: 40px;
+}
+.titulo-con-boton {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 10px;
+}
+.volver-btn {
+background-color: #6d4c41;
+color: white;
+text-decoration: none;
+padding: 10px 18px;
+border-radius: 8px;
+font-weight: bold;
+font-size: 0.95rem;
+transition: background-color 0.3s ease;
+}
+.volver-btn:hover {
+background-color: #5d4037;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="titulo-con-boton">
+<div class="titulo">Lista de Habitaciones</div>
+<a href="/menu" class="volver-btn">Volver</a>
+</div>
+<div class="descripcion">Visualiza el estado actual de todas las habitaciones
+disponibles o reservadas</div>
+<h2>Habitaciones Reservadas</h2>
+<div class="card">
+<table>
+<tr>
+<th>Nombre</th>
+<th>Precio</th>
+<th>Cliente</th>
+</tr>
+<tr th:each="habitacion : ${reservadas}">
+<td th:text="${habitacion.nombre}"></td>
+<td th:text="${habitacion.precioDia}"></td>
+<td>
+<span th:each="reserva : ${reservas}"
+th:if="${reserva.habitacion.id == habitacion.id}"
+th:text="${reserva.usuario.nombre}"
+class="cliente">
+</span>
+</td>
+</tr>
+</table>
+</div>
+<h2>Habitaciones No Reservadas</h2>
+<div class="card">
+<table>
+<tr>
+<th>Nombre</th>
+<th>Precio</th>
+</tr>
+<tr th:each="habitacion : ${noReservadas}">
+<td th:text="${habitacion.nombre}"></td>
+<td th:text="${habitacion.precioDia}"></td>
+</tr>
+</table>
+</div>
+</div>
+</body>
+</html>

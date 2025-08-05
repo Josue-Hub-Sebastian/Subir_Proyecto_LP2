@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Comprobante de Reserva</title>
+    <style>
+        body {
+            font-family: 'Georgia, serif';
+            background: #f5f8fa;
+            margin: 0;
+            padding: 40px;
+            color: #2c3e50;
+        }
+        .comprobante-container {
+            max-width: 800px;
+            margin: auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e0e0;
+        }
+        h1 {
+            text-align: center;
+            color: #2980b9;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            margin-bottom: 35px;
+            text-transform: uppercase;
+        }
+        h3 {
+            border-left: 4px solid #3498db;
+            padding-left: 12px;
+            margin-bottom: 18px;
+            color: #34495e;
+            font-size: 1.3rem;
+        }
+        .label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        p {
+            margin: 8px 0;
+            font-size: 1rem;
+            color: #555;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #dcdcdc;
+            text-align: left;
+        }
+        th {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        .total-final {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #1c2833;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+<div class="comprobante-container">
+    <h1>Comprobante de Reserva</h1>
+
+    <!-- Datos del Cliente -->
+    <div class="datos-cliente">
+        <h3>Datos del Cliente</h3>
+        <p><span class="label">Nombre:</span> <span th:text="${reserva.usuario.nombre}"></span> <span th:text="${reserva.usuario.apellidos}"></span></p>
+        <p><span class="label">DNI:</span> <span th:text="${reserva.usuario.dni}"></span></p>
+        <p><span class="label">Correo:</span> <span th:text="${reserva.usuario.correo}"></span></p>
+        <p><span class="label">Teléfono:</span> <span th:text="${reserva.usuario.telefono}"></span></p>
+    </div>
+
+    <!-- Detalle de la Reserva -->
+    <div class="datos-reserva">
+        <h3>Detalle de Reserva</h3>
+        <p><span class="label">Habitación:</span> <span th:text="${reserva.habitacion.nombre}"></span></p>
+        <p><span class="label">Fecha de Entrada:</span> <span th:text="${reserva.fechaEntrada}"></span></p>
+        <p><span class="label">Fecha de Salida:</span> <span th:text="${reserva.fechaSalida}"></span></p>
+        <p><span class="label">Subtotal Hospedaje:</span> <span th:text="|S/. ${reserva.total}|"></span></p>
+    </div>
+
+    <!-- Servicios Adicionales (si existen) -->
+    <div th:if="${reserva.listaReservaServicios != null and !#lists.isEmpty(reserva.listaReservaServicios)}">
+        <h3>Servicios Adicionales Contratados</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>Servicio</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Precio</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="rs : ${reserva.listaReservaServicios}">
+                <td th:text="${rs.horario.servicio.nombre}"></td>
+                <td th:text="${rs.horario.fecha}"></td>
+				<td th:text="${rs.horaTextoBonita}"></td>
+                <td th:text="|S/. ${rs.precioTotal}|"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p style="margin-top: 15px;">
+            <strong>Total Servicios Adicionales:</strong>
+			<span th:text="'S/. ' + totalServicios"></span>
+        </p>
+
+        <p class="total-final">
+            <strong>Total General:</strong>
+            <span th:text="|S/. ${totalGeneral}|">S/. 0.00</span>
+        </p>
+    </div>
+
+    <!-- Si no hay servicios -->
+    <div th:if="${reserva.listaReservaServicios == null or #lists.isEmpty(reserva.listaReservaServicios)}">
+        <p class="total-final">
+            <strong>Total Pagado:</strong>
+            <span th:text="|S/. ${reserva.total}|">S/. 0.00</span>
+        </p>
+    </div>
+
+    <p class="footer">Gracias por su reserva. ¡Esperamos verlo pronto en nuestro hotel!</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Menú Principal - Hotel</title>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: url('https://c4.wallpaperflare.com/wallpaper/350/994/525/hotel-galaxy-macau-hong-kong-china-desktop-hd-wallpaper-2560%C3%971600-wallpaper-thumb.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+        
+        .welcome-section {
+            margin-bottom: 50px;
+            max-width: 600px;
+        }
+        
+        .welcome-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: #fff;
+        }
+        
+        .welcome-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            line-height: 1.8;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .welcome-subtitle strong {
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        .highlight {
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            max-width: 500px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .highlight-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+            color: #fff;
+        }
+        
+        .highlight-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .highlight-item:last-child {
+            border-bottom: none;
+        }
+        
+        .highlight-item strong {
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        .menu-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .menu-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .menu-card:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .menu-card a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .menu-card p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+        
+        .role-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .logout-btn {
+            background-color: /*rgba(231, 76, 60, 0.8);*/ rgba(52, 152, 219, 0.8);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .logout-btn:hover {
+            background-color: /*rgba(192, 57, 43, 0.9);*/rgba(41, 128, 185, 0.9);
+        }
+        
+        .divider {
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.3);
+            margin: 30px 0;
+            max-width: 500px;
+        }
+        
+        h2 {
+            color: #fff;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 400;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Nuevos estilos para el botón de perfil */
+        .profile-section {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            z-index: 2;
+        }
+        
+        .btn-perfil {
+            background-color: rgba(52, 152, 219, 0.8);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-perfil:hover {
+            background-color: rgba(41, 128, 185, 0.9);
+        }
+    </style>
+</head>
+<body>
+	<div class="profile-section">
+		<a th:href="@{/perfil}" class="btn-perfil" th:text="#{menu.perfil}">Ver perfil</a>
+		<a th:href="@{/reserva/mis-reservas}" class="btn-perfil" style="margin-left: 10px;" th:text="#{menu.reservas}">Mis Reservas</a>
+
+	    <!-- Este form a de borrar si el idioma quieres eliminar-->
+	    <form id="languageForm" method="get" style="display:inline; margin-left: 10px;">
+	        <select name="lang" onchange="document.getElementById('languageForm').submit()" class="btn-perfil" style="padding: 5px 10px;">
+	            <option value="es" th:selected="${#locale.language == 'es'}">🇪🇸</option>
+	            <option value="en" th:selected="${#locale.language == 'en'}">🇬🇧</option>
+	            <option value="pt" th:selected="${#locale.language == 'pt'}">🇧🇷</option>
+	        </select>
+	    </form>
+	</div>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h1 class="welcome-title">Encuentra Tu Habitación Perfecta</h1>
+            <p class="welcome-subtitle">
+                Donde cada estancia se convierte en una experiencia memorable.<br>
+                Descubre el confort que mereces en tu hogar lejos de casa.<br>
+                <strong>Relájate, disfruta y déjanos cuidarte</strong>
+            </p>
+        </div>
+        
+        <div class="highlight">
+            <h3 class="highlight-title">Habitaciones Más Populares</h3>
+            <div class="highlight-item">
+                <strong>Suite Presidencial:</strong> Vista al mar
+            </div>
+            <div class="highlight-item">
+                <strong>Temporada alta:</strong> Diciembre - Marzo
+            </div>
+            <div class="highlight-item">
+                <strong>Precio desde:</strong> $200 por noche
+            </div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <h2>Bienvenido al Sistema de Reservas</h2>
+        <span class="role-badge" th:text="${rol}"></span>
+        
+        <div class="menu-section">
+            <div class="menu-card">
+				<a th:href="@{/reserva/nueva}" th:text="#{menu.reservar}"></a>
+                <p>Encuentra y reserva la habitación perfecta para tu estancia</p>
+            </div>
+            
+            <div class="menu-card">
+                <a th:href="@{/servicios/catalogo}">Reserva De Servicios</a>
+                <p>SPA, restaurante, tours y más servicios exclusivos</p>
+            </div>
+			
+			<div class="menu-card" th:if="${rol == 'ROLE_ADMIN'}">
+			    <a th:href="@{/admin/reservas-servicios}">Mantenimiento de  Servicios</a>
+			    <p>CRUD completo de reservas de servicios para administración</p>
+			</div>
+			
+			<div class="menu-card" th:if="${rol == 'ROLE_ADMIN'}">
+			     <a th:href="@{/reportes}">Reportes</a>
+			   	<p>Accede a informes y estadísticas de tus reservas</p>
+			 </div>
+			 
+			 <div class="menu-card" th:if="${rol == 'ROLE_ADMIN'}">
+			 <a th:href="@{/habitacion/listadoHabitaciones}">Lista de Cuartos</a>
+			 <p>Visualiza el estado actual de las habitaciones: disponibles y reservadas</p>
+			 </div>
+  
+        </div>
+        
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="logout-btn">Cerrar Sesión</button>
+        </form>
+    </div>
+</body>
+</html>

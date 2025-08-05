@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar Reserva</title>
+    <style>
+		/*apenas se lo basico de css*/
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 0;
+			/*width with*/
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+			/*color: 713;*/
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        .habitacion-info {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .habitacion-info img {
+            width: 250px;
+            height: 160px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .habitacion-detalles {
+            flex: 1;
+        }
+
+        .habitacion-detalles h3 {
+            margin: 0 0 10px;
+            color: #34495e;
+        }
+
+        .habitacion-detalles p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input[type="date"], button {
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #27ae60;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #1e8449;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Confirmar Reserva</h1>
+
+    <div class="habitacion-info">
+        <img th:src="@{'/imagenes/' + ${habitacion.imagen}}" alt="Imagen habitación" />
+        <div class="habitacion-detalles">
+            <h3 th:text="${habitacion.nombre}"></h3>
+            <p>Precio por noche: <span th:text="${habitacion.precioDia} + ' soles'"></span></p>
+            <p>Capacidad: <span th:text="${habitacion.maxPersonas}"></span> personas</p>
+        </div>
+    </div>
+
+    <div th:if="${error}" class="error" th:text="${error}"></div>
+
+    <form th:action="@{/reserva/guardar}" method="post" th:object="${reserva}">
+		<input type="hidden" name="habitacion.id" th:value="${habitacion.id}" />
+
+        <label>Fecha de Entrada:</label>
+        <input type="date" id="entrada" th:field="*{fechaEntrada}" th:min="${#dates.format(#dates.createNow(), 'yyyy-MM-dd')}" onchange="calcularTotal()" required />
+
+        <label>Fecha de Salida:</label>
+        <input type="date" id="salida" th:field="*{fechaSalida}" th:min="${#dates.format(#dates.createNow(), 'yyyy-MM-dd')}" onchange="calcularTotal()" required />
+
+        <input type="hidden" id="precioDia" th:value="${habitacion.precioDia}" />
+        <input type="hidden" th:field="*{total}" id="totalInput" />
+		
+		<input type="hidden" th:field="*{numeroPersonas}" />
+        <p class="total">Total a pagar: <span id="totalLabel">0.00 soles</span></p>
+
+        <button type="submit">Confirmar Reserva</button>
+		<button type="button" onclick="confirmarCancelacion()" style="background-color: #e74c3c;">Cancelar</button>
+    </form>
+</div>
+
+
+
+
+
+<!-- importar libreria web-->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Mostrar alerta si hay error (por fechas ya reservadas, por ejemplo) -->
+<script th:inline="javascript">
+    /*[[${error != null}]]*/ 
+    let tieneError = /*[[${error != null}]]*/ false;
+    let mensajeError = /*[['' + ${error}]]*/ '';
+/*me dio como 30 errores por una coma que no entendia de donde aparecia :v*/
+    if (tieneError) {
+        Swal.fire({
+            icon: 'error',
+            title: '¡Atención!',
+            text: mensajeError,
+            confirmButtonColor: '#3085d6'
+        });
+    }
+</script>
+
+<script>
+	/*automatico*/
+function calcularTotal(){
+    const entrada = new Date(document.getElementById("entrada").value);
+    const salida = new Date(document.getElementById("salida").value);
+    const precioPorDia = parseFloat(document.getElementById("precioDia").value);
+
+    if (!isNaN(entrada) && !isNaN(salida) && salida > entrada) {
+        const diferencia = (salida - entrada) / (1000 * 60 * 60 * 24);
+        const total = diferencia * precioPorDia;
+        document.getElementById("totalLabel").innerText = total.toFixed(2) + " soles";
+        document.getElementById("totalInput").value = total.toFixed(2);
+    } else {
+        document.getElementById("totalLabel").innerText = "0.00 soles";
+        document.getElementById("totalInput").value = "0.00";
+    }
+}
+
+
+//Confirmación antes de enviar :v
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector("form");
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        Swal.fire({
+            title: '¿Estás seguro?',
+            text: "Confirma tu reserva antes de continuar",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Sí, confirmar',
+            cancelButtonText: 'Cancelar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                form.submit();
+            }
+        });
+    });
+});
+
+/*cancelar antes de enviar */
+function confirmarCancelacion() {
+    Swal.fire({
+        title: '¿Cancelar reserva?',
+        text: "Se perderán los datos ingresados",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Sí, salir',
+        cancelButtonText: 'Reservar habitacion'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = '/reserva/nueva';
+        }
+    });
+}
+
+</script>
+
+
+</body>
+</html>

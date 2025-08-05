@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Reporte por Habitación</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            position: relative;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+        .report-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        table {
+            width: 90%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: white;
+        }
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 12px 15px;
+            text-align: center;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #fbfbfb;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .charts-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .chart-container {
+            flex: 1;
+            min-width: 350px;
+            max-width: 45%;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        canvas {
+            width: 100% !important;
+            height: 350px !important;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 1.8rem;
+        }
+        .back-button {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background-color 0.2s;
+        }
+        .back-button:hover {
+            background-color: #5a6268;
+            color: white;
+            text-decoration: none;
+        }
+        @media (max-width: 900px) {
+            .charts-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+            .chart-container {
+                max-width: 90%;
+                min-width: 90%;
+            }
+            table {
+                width: 95%;
+            }
+            .back-button {
+                position: static;
+                margin-top: 20px;
+                align-self: flex-start;
+                margin-left: 20px;
+            }
+            body {
+                padding-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="report-container">
+        <h2>Reporte de Reservas por Habitación</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Habitación</th>
+                    <th>Cantidad de Reservas</th>
+                    <th>Total Recaudado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="r : ${reporte}">
+                    <td th:text="'Hab. ' + ${r[0]}"></td>
+                    <td th:text="${r[1]}"></td>
+                    <td th:text="${r[2]}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="charts-row">
+            <div class="chart-container">
+                <canvas id="graficoBarras"></canvas>
+            </div>
+            <div class="chart-container">
+                <canvas id="graficoPastel"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <a th:href="@{/reportes}" class="back-button">Volver</a>
+
+   <script th:inline="javascript">
+        const labels = [[${reporte}]].map(r => 'Hab. ' + r[0]);
+        const cantidades = [[${reporte}]].map(r => r[1]);
+        const montos = [[${reporte}]].map(r => r[2]);
+
+        new Chart(document.getElementById('graficoBarras'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Cantidad de Reservas',
+                        data: cantidades,
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Total Recaudado (S/.)',
+                        data: montos,
+                        backgroundColor: 'rgba(255, 206, 86, 0.7)',
+                        borderColor: 'rgba(255, 206, 86, 1)',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Reservas y Recaudación por Habitación',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        },
+                        padding: {
+                            top: 10,
+                            bottom: 20
+                        }
+                    },
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            usePointStyle: true
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            drawBorder: false
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('graficoPastel'), {
+            type: 'pie',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Reservas',
+                    data: cantidades,
+                    backgroundColor: [
+                        '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0',
+                        '#9966FF', '#FF9F40', '#8AC24A', '#7C4DFF'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Distribución de Reservas por Habitación',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        },
+                        padding: {
+                            top: 10,
+                            bottom: 20
+                        }
+                    },
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            boxWidth: 12,
+                            padding: 10,
+                            usePointStyle: true
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

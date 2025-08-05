@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Menú de Reportes</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: 
+url('https://png.pngtree.com/thumb_back/fh260/background/20230702/pngtree-minimalistic-hotel-reception-counter-interior-in-stunning-3d-rendering-image_3752480.jpg'); /* Cambia este link si quieres otro fondo */
+			
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 60px;
+            font-size: 2.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+        }
+
+        .reportes-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            max-width: 1400px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .reporte-box {
+            width: 23%;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .reporte-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.25);
+        }
+
+        .reporte-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #34495e;
+            font-weight: 700;
+            font-size: 1.3rem;
+            text-align: center;
+            padding: 25px 15px;
+            height: 100px;
+        }
+
+        .reporte-desc {
+            padding: 20px;
+            font-size: 1rem;
+            color: #555;
+            text-align: justify;
+            border-top: 1px solid #eee;
+            background: #f9f9f9;
+            line-height: 1.6;
+            min-height: 180px;
+        }
+
+        .reporte-general {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        }
+
+        .reporte-general .reporte-link {
+            color: white;
+            font-size: 1.4rem;
+        }
+
+        .reporte-general .reporte-desc {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border-top: 1px solid rgba(255,255,255,0.4);
+        }
+
+        @media (max-width: 1200px) {
+            .reporte-box {
+                width: 45%;
+                margin-bottom: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .reporte-box {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+		.volver-btn {
+		    display: inline-block;
+		    margin-top: 40px;
+		    padding: 12px 28px;
+		    background-color: #6a11cb;
+		    color: white;
+		    font-size: 1.1rem;
+		    font-weight: 600;
+		    text-decoration: none;
+		    border-radius: 8px;
+		    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+		    transition: background-color 0.3s ease, transform 0.2s ease;
+		}
+
+		.volver-btn:hover {
+		    background-color: #6a11cb;
+		    transform: scale(1.05);
+		}
+    </style>
+</head>
+<body>
+    <h1>Menú de Reportes</h1>
+    <div class="reportes-container">
+        <div class="reporte-box">
+            <a th:href="@{/reportes/reservas_detalladas}" class="reporte-link">Reservas Detalladas</a>
+            <div class="reporte-desc">
+                Proporciona un análisis cronológico del flujo de huéspedes, mostrando cuántas reservas se realizaron por día y cuánto se recaudó. Esencial para detectar temporadas altas y planificar promociones.
+            </div>
+        </div>
+
+        <div class="reporte-box">
+            <a th:href="@{/reportes/reservas_por_habitacion}" class="reporte-link">Reservas por Habitación</a>
+            <div class="reporte-desc">
+                Identifica qué habitaciones tienen mayor rotación y cuáles presentan menor demanda. Facilita decisiones sobre remodelaciones y ajustes de tarifas.
+            </div>
+        </div>
+
+        <div class="reporte-box">
+            <a th:href="@{/reportes/reporte_servicios}" class="reporte-link">Reporte de Servicios</a>
+            <div class="reporte-desc">
+                Muestra qué servicios adicionales son más utilizados. Información clave para mejorar la experiencia del huésped y optimizar recursos.
+            </div>
+        </div>
+
+        <div class="reporte-box reporte-general">
+            <a th:href="@{/reportes/reporte_general}" class="reporte-link">Reporte General</a>
+            <div class="reporte-desc">
+                Dashboard ejecutivo con métricas clave: reservas, servicios, ingresos y recursos. Vista integral para toma de decisiones estratégicas.
+            </div>
+        </div>
+		<div style="text-align: center; width: 100%;">
+		    <a href="/menu" class="volver-btn">Volver</a>
+		</div>
+    </div>
+</body>
+</html>

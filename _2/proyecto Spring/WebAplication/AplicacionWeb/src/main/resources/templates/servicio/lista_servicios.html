@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Servicios Disponibles</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primario: #6D4C41;  /* Café oscuro */
+            --color-secundario: #A1887F;  /* Café medio */
+            --color-terciario: #D7CCC8;  /* Café claro */
+            --color-acento: #8D6E63;  /* Café terracota */
+            --color-fondo: #EFEBE9;  /* Fondo café muy claro */
+            --color-texto: #3E2723;  /* Texto café oscuro */
+            --color-texto-claro: #5D4037;  /* Texto secundario */
+            --color-borde: #BCAAA4;  /* Borde café claro */
+            --sombra: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        h2 {
+            color: var(--color-primario);
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--color-acento);
+        }
+        
+        .servicios-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+        }
+        
+        .servicios-table thead {
+            background-color: var(--color-primario);
+            color: white;
+        }
+        
+        .servicios-table th {
+            padding: 1.2rem 1rem;
+            text-align: left;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        .servicios-table td {
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid var(--color-borde);
+            vertical-align: middle;
+        }
+        
+        .servicios-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .servicios-table tr:hover {
+            background-color: var(--color-terciario);
+        }
+        
+        .servicio-nombre {
+            font-weight: 500;
+            color: var(--color-primario);
+        }
+        
+        .servicio-descripcion {
+            color: var(--color-texto-claro);
+            font-size: 0.9rem;
+        }
+        
+        .servicio-precio {
+            font-weight: 600;
+            color: var(--color-acento);
+        }
+        
+        .servicio-duracion {
+            color: var(--color-texto-claro);
+            font-size: 0.9rem;
+        }
+        
+        .horario-form {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+        
+        .horario-form input[type="date"] {
+            padding: 0.6rem;
+            border: 1px solid var(--color-borde);
+            border-radius: 6px;
+            font-family: inherit;
+            background-color: white;
+            color: var(--color-texto);
+        }
+        
+        .horario-form button {
+            padding: 0.6rem 1.2rem;
+            background-color: var(--color-acento);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .horario-form button:hover {
+            background-color: var(--color-primario);
+            transform: translateY(-2px);
+        }
+        
+        .boton-volver {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.8rem 1.8rem;
+            background-color: var(--color-acento);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .boton-volver:hover {
+            background-color: var(--color-primario);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Efecto de onda en el fondo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(213,196,183,0.2) 0%, transparent 30%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .servicios-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .horario-form {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .horario-form button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Servicios Disponibles</h2>
+
+        <table class="servicios-table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Precio</th>
+                    <th>Duración</th>
+                    <th>Consultar Horarios</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="servicio : ${servicios}">
+                    <td class="servicio-nombre" th:text="${servicio.nombre}">Nombre</td>
+                    <td class="servicio-descripcion" th:text="${servicio.descripcion}">Descripción</td>
+                    <td class="servicio-precio" th:text="'S/ ' + ${servicio.precio}">Precio</td>
+                    <td class="servicio-duracion" th:text="${servicio.duracion} + ' min'">Duración</td>
+                    <td>
+                        <form class="horario-form" th:action="@{'/servicios/' + ${servicio.id} + '/horarios'}" method="get">
+                            <input type="date" name="fecha" required />
+                            <button type="submit">Ver horarios</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="text-center">
+            <a class="boton-volver" href="/servicios/catalogo">Volver al catálogo</a>
+        </div>
+    </div>
+
+	<!-- Mostrar alerta de éxito -->
+	<script th:if="${reservaExitosa != null}" th:inline="javascript">
+	    Swal.fire({
+	        icon: 'success',
+	        title: '¡Reserva exitosa!',
+	        text: 'El servicio fue reservado correctamente.',
+	        confirmButtonColor: '#6D4C41'
+	    });
+	</script>
+
+	<!-- Mostrar alerta de error -->
+	<script th:if="${error}" th:inline="javascript">
+	Swal.fire({
+	    icon: 'error',
+	    title: 'Error',
+	    text: /*[[${error}]]*/ 'Error desconocido',
+	    confirmButtonColor: '#6D4C41'
+	});
+	</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Mis Reservas</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #34495e;
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        .no-reservas {
+            text-align: center;
+            color: #e74c3c;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .reserva-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .reserva-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        .reserva-detalle {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        .reserva-detalle span {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .btn-descargar {
+            background-color: #27ae60;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-descargar:hover {
+            background-color: #219150;
+        }
+
+        .botones {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn-volver {
+            background-color: #bdc3c7;
+            color: white;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-volver:hover {
+            background-color: #95a5a6;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Mis Reservas</h2>
+
+    <div th:if="${#lists.isEmpty(reservas)}" class="no-reservas">
+        No tienes reservas registradas.
+    </div>
+
+    <div th:if="${!#lists.isEmpty(reservas)}">
+        <div th:each="r : ${reservas}" class="reserva-card">
+            <div class="reserva-detalle">
+                <div><span>Habitación:</span> <span th:text="${r.habitacion.nombre}">Deluxe</span></div>
+                <div><span>Entrada:</span> <span th:text="${r.fechaEntrada}">2025-01-01</span></div>
+                <div><span>Salida:</span> <span th:text="${r.fechaSalida}">2025-01-03</span></div>
+                <div><span>Total:</span> S/. <span th:text="${r.total}">100.00</span></div>
+            </div>
+            <div style="margin-top: 10px;">
+                <a th:href="@{'/reserva/' + ${r.id} + '/exportar/pdf'}" class="btn-descargar">Descargar Comprobante</a>
+            </div>
+			
+        </div>
+    </div>
+
+    <div class="botones">
+        <a href="/menu" class="btn-volver">← Volver al menú</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte General del Sistema</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            position: relative;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+        .back-button {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background-color 0.2s;
+            z-index: 1000;
+        }
+        .back-button:hover {
+            background-color: #5a6268;
+            color: white;
+            text-decoration: none;
+        }
+        @media (max-width: 768px) {
+            .back-button {
+                position: static;
+                margin-top: 20px;
+                margin-left: 20px;
+                align-self: flex-start;
+            }
+            body {
+                padding-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container mt-5">
+    <h2 class="mb-4">Resumen General del Sistema</h2>
+
+    <div class="row">
+        <!-- Tabla de Resumen -->
+        <div class="col-md-6">
+            <table class="table table-bordered">
+                <tr>
+                    <th>Total de Reservas</th>
+                    <td th:text="${totalReservas}">0</td>
+                </tr>
+                <tr>
+                    <th>Servicios Reservados</th>
+                    <td th:text="${totalServiciosReservados}">0</td>
+                </tr>
+                <tr>
+                    <th>Total de Habitaciones</th>
+                    <td th:text="${totalHabitaciones}">0</td>
+                </tr>
+                <tr>
+                    <th>Total de Servicios</th>
+                    <td th:text="${totalServicios}">0</td>
+                </tr>
+                <tr>
+                    <th>Total de Usuarios</th>
+                    <td th:text="${totalUsuarios}">0</td>
+                </tr>
+                <tr>
+                    <th>Ingresos por Reservas</th>
+                    <td>S/ <span th:text="${totalIngresosReservas}">0</span></td>
+                </tr>
+                <tr>
+                    <th>Ingresos por Servicios</th>
+                    <td>S/ <span th:text="${totalIngresosServicios}">0</span></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Gráfico de Pastel -->
+        <div class="col-md-6">
+            <h5 class="text-center">Distribución de Ingresos</h5>
+            <canvas id="ingresosChart" width="300" height="300"></canvas>
+        </div>
+    </div>
+
+   
+
+    <a th:href="@{/reportes}" class="back-button">Volver</a>
+</div>
+
+<!-- Scripts -->
+<script th:inline="javascript">
+    // Ingresos Pie Chart
+    const ingresosLabels = ['Reservas', 'Servicios'];
+    const ingresosData = [
+        [[${totalIngresosReservas}]],
+        [[${totalIngresosServicios}]]
+    ];
+
+    new Chart(document.getElementById('ingresosChart'), {
+        type: 'pie',
+        data: {
+            labels: ingresosLabels,
+            datasets: [{
+                label: 'Ingresos',
+                data: ingresosData,
+                backgroundColor: ['#4e73df', '#1cc88a']
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+    // Totales Bar Chart
+    const totalesLabels = [
+        'Reservas', 'Servicios Reservados', 'Habitaciones', 'Servicios', 'Usuarios'
+    ];
+    const totalesData = [
+        [[${totalReservas}]],
+        [[${totalServiciosReservados}]],
+        [[${totalHabitaciones}]],
+        [[${totalServicios}]],
+        [[${totalUsuarios}]]
+    ];
+
+    new Chart(document.getElementById('totalesChart'), {
+        type: 'bar',
+        data: {
+            labels: totalesLabels,
+            datasets: [{
+                label: 'Totales',
+                data: totalesData,
+                backgroundColor: [
+                    '#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            indexAxis: 'y',
+            scales: {
+                x: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>
